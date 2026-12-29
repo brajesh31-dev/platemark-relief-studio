@@ -1,0 +1,9 @@
+# Accessibility and interaction
+
+The site uses ordinary anchors, explicit input labels, native range/select/button controls, a skip link, visible focus outline, one h1 per page, descriptive art alt text and a labelled SVG plate. No hover-exclusive function or drag gesture is required. Use Tab and Shift+Tab to move through the controls. The range sliders accept native arrow adjustments and Home/End for endpoints; selection uses standard select keyboard interaction. Apply, Undo and Reset accept Enter/Space through actual native buttons. Touch users can use the same controls. The applied numeric outputs persist when drafts change, and the status region reports draft, apply, undo, reset and no-op states.
+
+The sample selector is independent native row and column selection. Its numeric coordinates, slope, normal, signed dot, and brightness provide an equivalent means to inspect every displayed cell without relying on color. Minimum/maximum/mean are textual. The highlighted sample marker is supplemental; the selected row/column and receipt communicate the same state. The full 425-cell graphical field is not a giant tab stop set.
+
+The stylesheet respects reduced motion and does not depend on animations. At narrow widths, content stacks and native controls remain touch-sized. The browser harness checks widths 1280,768,390,320 under normal and reduced motion, actual native keyboard Home/End, touch Apply on narrow contexts, geometry and receipt counts, locked Undo and reset, no document overflow and no outside runtime request.
+
+The local checks and prepared fixtures are not a formal WCAG conformance audit. Screen-reader speech behavior, zoom beyond the tested viewport matrix and every high-contrast combination require further human review. The artwork is schematic and its shades intentionally vary in contrast. Numerical labels remain readable independently of the art.
