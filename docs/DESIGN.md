@@ -1,0 +1,11 @@
+# Exhibition design
+
+The visual hierarchy uses a large Georgia serif headline against a warm paper field, modest red-brown register labels and controlled editorial spacing. A split hero places the original displayed plate opposite the title; the register pairs original plate artwork with descriptive text. Every case is a separate page with its own field explanation. The six alternate studio plates have different field and light parameter combinations.
+
+The interface uses local system serif and sans-serif fonts only. Paper #f1ebdf, ink #292421, accent #742e36 and rule #b8ac99 are CSS variables. The artwork uses a warm channel base (242,231,209), a distinct framing field and red-brown registration marks. The actual SVG sample colors come only from computed shading, not theme CSS. Designers can change the editorial palette in style.css without changing the scientific-looking toy model; changing the channel base in model.mjs changes the exact color oracle and requires intentional test revision.
+
+At desktop the lab is a two-column plate/control composition. At 800px, the controls follow the plate in one column. Below 460px the archive collapses to one column while numeric receipt cards remain in a bounded two-column grid. Long numeric vectors wrap. No horizontal overflow masking is used. The large display graphic has a stable viewBox and naturally resizes; the inspector marker uses the same model sample coordinates.
+
+All SVGs are independently authored for this project. They are vector grids of synthetic sample shading, not paper scans or extracted marketplace art. The denser static illustrations use 49 ×33 rectangular samples with the same analytic field families and separately chosen directional configurations. They include their own textual plate numbers and subtle registration rules. The live model intentionally uses 25 ×17 cells to make inspection manageable.
+
+Site hierarchy: home, register, four plate pages, studio, bench, privacy and separate custom404. Canonical URLs list nine indexable routes and sitemap; unknown routes use a root-relative project custom404 fallback. Ordinary anchor links remain working without scripts. The bench needs ES-module execution; its settings and state are deliberately local and ephemeral. Script/style/image hash suffixes are content freshness keys, not digital authentication.
