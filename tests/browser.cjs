@@ -65,7 +65,7 @@ async function journey(browser,url,width,motion){
   await cell(page,12,8,'rgb(164,156,141)');await cell(page,0,0,'rgb(164,156,141)');
   assert.equal(await page.locator('#relief-cells rect').evaluateAll(els=>new Set(els.map(e=>e.getAttribute('fill'))).size),1);
   await text(page,'history',1);
-  await page.locator('#column').selectOption('0');await page.locator('#row').selectOption('0');
+  await page.locator('#column').selectOption({value:'0'});await page.locator('#row').selectOption({value:'0'});
   await text(page,'sample-position','R1 C1 · (-1.000, -1.000)');
   assert.equal(await page.locator('#sample-marker').getAttribute('x'),'1');
   assert.equal(await page.locator('#sample-marker').getAttribute('y'),'1');
@@ -77,7 +77,17 @@ async function journey(browser,url,width,motion){
   await page.locator('#apply').click();
   await receipt(page,'52.49%','27.81%','70.56%','120° / 25° / 70%');
   await cell(page,12,8,'rgb(136,130,117)');
-  await page.locator('#column').selectOption('12');await page.locator('#row').selectOption('8');
+  // Apply preserves the chosen sample. Select explicit zero-based values, not
+  // ambiguous numeric labels (label 12 belongs to value 11).
+  await text(page,'sample-position','R1 C1 · (-1.000, -1.000)');
+  await text(page,'sample-height','0.126');await text(page,'sample-light','56.12%');
+  await page.locator('#column').selectOption({value:'12'});
+  await page.locator('#row').selectOption({value:'8'});
+  assert.equal(await page.locator('#column').inputValue(),'12');
+  assert.equal(await page.locator('#row').inputValue(),'8');
+  await text(page,'sample-position','R9 C13 · (0.000, 0.000)');
+  assert.equal(await page.locator('#sample-marker').getAttribute('x'),'193');
+  assert.equal(await page.locator('#sample-marker').getAttribute('y'),'129');
   await text(page,'sample-height','0.126');await text(page,'sample-light','56.12%');
   await page.locator('#apply').click();await text(page,'history',1);await text(page,'status','Settings unchanged.');
   // Native range keyboard and all sampled DOM geometry remain real and bounded.
