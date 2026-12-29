@@ -7,3 +7,21 @@ The browser harness is a real Playwright Chrome journey. Run only with an approv
 The Pages workflow is pinned to full action commits. It runs the native suite, installs only pinned test tooling without lifecycle scripts, uses existing hosted Chrome and uploads the site only after checks pass. Least privilege grants contents read globally and Pages/id-token write only to the deploy job. CodeQL separately scans JavaScript/TypeScript and Actions. Neither workflow publishes a package or release. Hosted deployment and security status must be verified independently before reporting them as successful.
 
 To update static cache references, calculate SHA-256 of the source file, take its first twelve hexadecimal characters and replace corresponding query suffix. Update model reference inside lab.mjs before hashing lab.mjs itself; update CSS and art links after those files change. These are cache freshness keys, not signatures. Local exact HTTP evidence is separate from a broad deployed public byte/404 audit under current host access policy, which is deferred.
+
+## Observed hosted and public native checks
+
+Exact initial commit `132142a19e97568b1eb4bf36c0b0e33238a3a1a5`: [CodeQL 52433225903](https://github.com/brajesh31-dev/platemark-relief-studio/actions/runs/52433225903) succeeded; [Pages 52433225890](https://github.com/brajesh31-dev/platemark-relief-studio/actions/runs/52433225890) failed its native browser fixture after eight model tests passed. In the one-based visible select labels, string "12" could match label12 for value11, rather than desired zero-based value12. That unintended x=−1/12 gives the observed flute height .126cos(π/6)≈.109. The corrected test selects explicit values, adds retained top-left and center coordinate/marker assertions and preserves all existing checks. It does not change the product or model. Exact corrected source commit `6cb642601a434c63381c4755ffb75dd881651137`: [Pages 52434544848](https://github.com/brajesh31-dev/platemark-relief-studio/actions/runs/52434544848) and [CodeQL 52434544831](https://github.com/brajesh31-dev/platemark-relief-studio/actions/runs/52434544831) both passed.
+
+The actual independent public browser verified the homepage and light bench. The observed receipts were:
+
+| Operation | Applied az/el/depth | Mean / min / max shade | Sample / history |
+| --- | --- | --- | --- |
+| Opening | 45°/35°/50% | 66.32 / 50.82 / 81.12% | R9C13 (0,0), height0, shade50.82%, history0 |
+| Depth slider Home, draft zero | 45°/35°/50% retained | mean66.32% retained | draft only |
+| Apply | 45°/35°/0% | 67.59 / 67.59 / 67.59% | history1; all 425 cells RGB(164,156,141) |
+| Select R1C1, then Undo | 45°/35°/50% | mean66.32% | R1C1 (−1,−1) retained; history0 |
+| Oriented flute preset then Apply | 120°/25°/70% | 52.49 / 27.81 / 70.56% | R1C1 retained, height0.126, shade56.12% |
+| Select labels13 and9 | 120°/25°/70% | unchanged | R9C13 (0,0), height0.126, shade56.12%, history1 |
+| Reset | 45°/35°/50% | mean66.32%, min50.82% | R9C13, history0 |
+
+The opening SVG had 425 sample rectangles plus one inspector marker, with 44 distinct actual sample fill values. The actual screenshot showed the framed sampled field, marker and controls. These are visible native observations, not substituted model values. The four actual open security alert lists (code, dependency, malware, secret) were zero; main only, no open PRs/issues, website, sixteen topics, Discussions and automatic branch cleanup were verified. These are point-in-time facts, not an ongoing security guarantee. No broad public deployed HTTP byte/custom404 audit was performed because the existing host boundary remains in effect. Source preview only; no package, release or additional distribution license.
