@@ -1,0 +1,5 @@
+# Contributing
+
+Keep this independent fictional exhibition self-contained and dependency-light. Proposed model changes should explain the mathematical assumptions, include an independent oracle (not simply calling the changed implementation) and preserve exact sample indexing. Updates to shading should keep finite normal length, bounded diffuse and channels, clearly distinguish illustrative quantities from physical measurements and add boundary-case tests. Additions to original plate art must have provenance; do not import marketplace template files or external photos.
+
+Maintain native keyboard controls, visible focus, meaningful labels and numerical equivalents to the visual plate. Do not invent a measurement or real studio client. Run the native suite and available browser fixture at all configured widths before asking for review. Update content-version references in dependency order, verify canonical routes and maintain the Pages gate. Use a short focused source change with test evidence. Do not submit artificial issues or PRs. No separate permission to distribute code/art is implied by this guide.
