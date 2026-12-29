@@ -1,0 +1,13 @@
+name: Model or accessibility review
+description: Suggest a bounded correction with evidence
+body:
+  - type: textarea
+    attributes:
+      label: Mathematical assumption or observed accessibility behavior
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Independent numerical or native interaction evidence
+    validations:
+      required: true
